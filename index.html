@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Ingé C++ & Reverse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --bg:#0e0e0e; --line:#242424; --off:#333; --txt:#f5f5f5; --mute:#a0a0a0; --dim:#5c5c5c;
+  --o1:#ff8f66; --o2:#f4511e; --o:#ff6a3d;
+  --sans:"Inter",system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:80px 0}
+svg.lucide{width:24px;height:24px;stroke-width:1.5;flex:none}
+
+.two{background:linear-gradient(90deg,#fff 35%,#8b8b8b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.org{background:linear-gradient(90deg,var(--o1),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.12;text-align:center;margin-bottom:56px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.hero{padding:130px 0 90px;text-align:center}
+.hero h1{font-weight:500;letter-spacing:-.05em;line-height:1}
+.hero h1 span{display:block}
+.hero .l1{font-size:clamp(64px,13vw,170px);background:linear-gradient(180deg,#fff 15%,rgba(14,14,14,0) 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .l2{font-size:clamp(40px,7vw,92px);margin-top:-.42em;position:relative;padding-bottom:.12em}
+
+.lines{display:grid;gap:1px;background:var(--line)}
+.lines > *{background:var(--bg)}
+
+.steps{grid-template-columns:repeat(3,1fr)}
+.st{position:relative;padding:44px 34px 40px;cursor:default}
+.st::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:linear-gradient(90deg,var(--o2),var(--o1))}
+.st.on::before{width:100%;transition:width 2.6s linear}
+.st .top{display:flex;justify-content:space-between;align-items:flex-start}
+.st .n{font-size:clamp(72px,9vw,112px);font-weight:500;letter-spacing:-.06em;line-height:.9;color:var(--off);transition:color .5s}
+.st svg.lucide{width:30px;height:30px;color:var(--off);transition:color .5s,transform .5s}
+.st h3{font-size:28px;font-weight:500;letter-spacing:-.03em;margin:34px 0 10px;color:#777;transition:color .5s}
+.st p{font-size:16.5px;line-height:1.55;color:var(--dim);transition:color .5s}
+.st.on .n{background:linear-gradient(90deg,var(--o1),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st.on svg.lucide{color:var(--o);transform:translateY(-4px)}
+.st.on h3{color:#fff}
+.st.on p{color:var(--mute)}
+
+.bento{grid-template-columns:repeat(12,1fr)}
+.cell{padding:38px 34px;display:flex;flex-direction:column;min-height:380px}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}
+.cell h3{font-size:28px;font-weight:500;letter-spacing:-.03em}
+.cell p{font-size:16.5px;line-height:1.55;color:var(--mute);margin-top:8px}
+.vis{flex:1;display:grid;place-items:center;min-height:190px;margin-bottom:26px;position:relative}
+
+.scr{font-size:clamp(46px,7.4vw,96px);font-weight:500;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.scr span{display:inline-block;width:.66em;text-align:center;color:var(--off);transition:color .25s}
+.scr span.ok{color:#fff}
+.scr span.dot{width:.3em;color:var(--o);opacity:0;transition:opacity .3s}
+.scr.done span.dot{opacity:1}
+
+.fill{font-size:clamp(110px,15vw,180px);font-weight:500;letter-spacing:-.06em;line-height:1;
+  background:linear-gradient(0deg,var(--o2) 0%,var(--o1) 50%,var(--off) 50%,var(--off) 100%);background-size:100% 200%;background-position:0 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:fillup 6s ease-in-out infinite}
+@keyframes fillup{0%,8%{background-position:0 0}55%,80%{background-position:0 100%}100%{background-position:0 0}}
+
+.scan{position:relative;width:130px;height:130px;display:grid;place-items:center}
+.scan svg.lucide{width:96px;height:96px;stroke-width:1;animation:spot 4.5s infinite}
+.scan::after{content:"";position:absolute;left:-18px;right:-18px;height:1px;top:0;background:var(--o);box-shadow:0 0 14px 1px rgba(255,106,61,.7);animation:sweep 4.5s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes sweep{0%{top:0;opacity:0}6%{opacity:1}48%{top:100%;opacity:1}54%,100%{top:100%;opacity:0}}
+@keyframes spot{0%,44%{color:var(--off)}52%,88%{color:var(--o)}100%{color:var(--off)}}
+
+.locks{width:100%}
+.lk{display:flex;align-items:center;gap:16px;padding:16px 2px;border-top:1px solid var(--line);font-size:21px;font-weight:500;letter-spacing:-.02em;animation:lkt 7s infinite;animation-delay:calc(var(--i)*1.3s)}
+.lk:last-child{border-bottom:1px solid var(--line)}
+.lk .ic{position:relative;width:24px;height:24px;margin-left:auto}
+.lk .ic svg.lucide{position:absolute;inset:0}
+.lk .a{color:var(--off);animation:ica 7s infinite;animation-delay:calc(var(--i)*1.3s)}
+.lk .b{color:var(--o);opacity:0;animation:icb 7s infinite;animation-delay:calc(var(--i)*1.3s)}
+@keyframes lkt{0%,14%{color:var(--off);padding-left:2px}22%,80%{color:#fff;padding-left:14px}90%,100%{color:var(--off);padding-left:2px}}
+@keyframes ica{0%,14%{opacity:1}20%,80%{opacity:0}90%,100%{opacity:1}}
+@keyframes icb{0%,14%{opacity:0}20%,80%{opacity:1}90%,100%{opacity:0}}
+
+.race{width:100%;display:flex;flex-direction:column;gap:44px;overflow-x:clip}
+.lane{position:relative;height:1px;background:var(--line)}
+.lane small{position:absolute;left:0;top:-30px;font-size:15px;font-weight:500;color:var(--dim)}
+.lane.fast small{color:#fff}
+.lane b{position:absolute;top:-5px;left:0;width:11px;height:11px;border-radius:50%;background:#555;animation:slow 9s linear infinite}
+.lane.fast b{background:var(--o);box-shadow:0 0 16px rgba(255,106,61,.8);animation:fast 1.7s cubic-bezier(.7,0,.3,1) infinite}
+.lane.fast b::before{content:"";position:absolute;right:9px;top:5px;width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--o))}
+@keyframes slow{from{left:0}to{left:calc(100% - 11px)}}
+@keyframes fast{0%{left:0;opacity:0}12%{opacity:1}78%{left:calc(100% - 11px);opacity:1}100%{left:calc(100% - 11px);opacity:0}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:10px 20px;text-align:center}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat strong{display:inline-block;font-size:clamp(48px,7vw,84px);font-weight:500;letter-spacing:-.05em;line-height:1.05}
+.stat small{display:block;font-size:15px;color:var(--mute);margin-top:10px}
+.stat small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--o);margin-right:9px;vertical-align:2px}
+
+.path{max-width:900px;margin:0 auto}
+.pr{position:relative;display:grid;grid-template-columns:minmax(150px,1fr) 1.4fr auto;align-items:center;gap:24px;padding:26px 10px;
+  opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s,padding .35s;transition-delay:calc(.15s + var(--i)*.22s),calc(.15s + var(--i)*.22s),0s}
+.in .pr{opacity:1;transform:none}
+.pr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.3,0,.2,1);transition-delay:calc(var(--i)*.22s)}
+.in .pr::before{transform:none}
+.pr b{font-size:clamp(40px,6vw,68px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--off);transition:color .35s}
+.pr span{font-size:19px;color:var(--mute);transition:color .35s}
+.pr svg.lucide{color:var(--off);transition:.35s}
+.pr:hover{padding-left:24px}
+.pr:hover b,.pr:hover span,.pr.now span{color:#fff}
+.pr:hover svg.lucide,.pr.now svg.lucide{color:var(--o)}
+.pr.now b{background:linear-gradient(90deg,var(--o1),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pr.now::before{background:linear-gradient(90deg,var(--o2),var(--o1),transparent)}
+
+footer{text-align:center;font-size:13px;color:var(--dim);padding:40px 0}
+
+@media(max-width:900px){
+  section{padding:54px 0}
+  .steps{grid-template-columns:1fr}
+  .c7,.c5,.c4{grid-column:span 12}
+  .cell{min-height:320px;padding:34px 8px}
+  .st{padding:36px 8px}
+  .stats{grid-template-columns:1fr;gap:34px}
+  .stat + .stat{border-left:0}
+}
+@media(max-width:600px){.pr{grid-template-columns:1fr auto;gap:6px 16px}.pr span{grid-column:1;font-size:16px}.pr svg.lucide{grid-row:1;grid-column:2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.pr{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero rv">
+  <h1><span class="l1">Ingé C++</span><span class="l2 two">& Reverse</span></h1>
+</header>
+
+<section id="methode">
+  <h2 class="rv"><span class="two">Simple.</span> <span class="two">Efficace.</span></h2>
+  <div class="lines steps rv" id="steps">
+    <div class="st">
+      <div class="top"><div class="n">01</div><i data-lucide="scan-search"></i></div>
+      <h3>Analyser</h3>
+      <p>Je fouille le programme. Je garde l'essentiel.</p>
+    </div>
+    <div class="st">
+      <div class="top"><div class="n">02</div><i data-lucide="lightbulb"></i></div>
+      <h3>Comprendre</h3>
+      <p>Je relie tout. Je capte comment ça marche.</p>
+    </div>
+    <div class="st">
+      <div class="top"><div class="n">03</div><i data-lucide="hammer"></i></div>
+      <h3>Reconstruire</h3>
+      <p>Je recode ça propre en C++. Testé, documenté.</p>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <h2 class="rv"><span class="two">Le bas niveau,</span><br><span class="two">c'est mon truc</span></h2>
+  <div class="lines bento rv">
+
+    <div class="cell c7">
+      <div class="vis"><div class="scr" id="scr" aria-label="Lisible."></div></div>
+      <h3 class="two" style="align-self:flex-start">Reverse</h3>
+      <p>Un binaire en entrée. Du code lisible en sortie.</p>
+    </div>
+
+    <div class="cell c5">
+      <div class="vis"><div class="fill">C++</div></div>
+      <h3 class="two" style="align-self:flex-start">C++ natif</h3>
+      <p>7 ans au plus près de la machine.</p>
+    </div>
+
+    <div class="cell c4">
+      <div class="vis"><div class="scan"><i data-lucide="bug"></i></div></div>
+      <h3 class="two" style="align-self:flex-start">Débogage</h3>
+      <p>Je trouve le bug. Même sans les sources.</p>
+    </div>
+
+    <div class="cell c4">
+      <div class="vis">
+        <div class="locks">
+          <div class="lk" style="--i:0">Connexion<span class="ic" style="--i:0"><i data-lucide="lock" class="a"></i><i data-lucide="lock-open" class="b"></i></span></div>
+          <div class="lk" style="--i:1">Échanges<span class="ic" style="--i:1"><i data-lucide="lock" class="a"></i><i data-lucide="lock-open" class="b"></i></span></div>
+          <div class="lk" style="--i:2">Données<span class="ic" style="--i:2"><i data-lucide="lock" class="a"></i><i data-lucide="lock-open" class="b"></i></span></div>
+        </div>
+      </div>
+      <h3 class="two" style="align-self:flex-start">Protocoles</h3>
+      <p>Pas de doc ? Je décode quand même.</p>
+    </div>
+
+    <div class="cell c4">
+      <div class="vis">
+        <div class="race">
+          <div class="lane"><small>Avant</small><b></b></div>
+          <div class="lane fast"><small>Après</small><b></b></div>
+        </div>
+      </div>
+      <h3 class="two" style="align-self:flex-start">Perf</h3>
+      <p>Je mesure, j'optimise. Ça trace.</p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="stats rv">
+    <div class="stat"><strong class="two"><span id="count">7</span> ans</strong><small>D'XP</small></div>
+    <div class="stat"><strong class="two">C++</strong><small>Mon langage</small></div>
+    <div class="stat"><strong class="two">x64</strong><small>Lu tous les jours</small></div>
+  </div>
+</section>
+
+<section id="parcours">
+  <h2 class="rv"><span class="two">Parcours</span></h2>
+  <div class="path rv">
+    <div class="pr" style="--i:0"><b>2019</b><span>Débuts en C++</span><i data-lucide="sprout"></i></div>
+    <div class="pr" style="--i:1"><b>2021</b><span>Je passe au reverse</span><i data-lucide="scan-search"></i></div>
+    <div class="pr" style="--i:2"><b>2023</b><span>Outils bas niveau</span><i data-lucide="wrench"></i></div>
+    <div class="pr now" style="--i:3"><b>Now</b><span>À fond sur les deux</span><i data-lucide="rocket"></i></div>
+  </div>
+</section>
+
+<footer>© 2026</footer>
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+if (window.lucide) lucide.createIcons();
+
+let counted = false;
+const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+  e.target.style.transitionDelay = (i * 120) + 'ms';
+  e.target.classList.add('in');
+  setTimeout(() => e.target.style.transitionDelay = '', 1500);
+  if (e.target.querySelector('#count') && !counted && !reduce) { counted = true; countUp(); }
+  io.unobserve(e.target);
+}), {threshold: .15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+function countUp(){
+  const el = document.getElementById('count'), t0 = performance.now();
+  (function f(t){ const p = Math.min(1, (t - t0) / 1500); el.textContent = Math.round(7 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+
+const sts = [...document.querySelectorAll('.st')];
+let si = 0, held = false;
+function setStep(i){ si = i; sts.forEach((s, k) => s.classList.toggle('on', k === i)); }
+sts.forEach((s, i) => { s.addEventListener('mouseenter', () => { held = true; setStep(i); }); s.addEventListener('mouseleave', () => held = false); });
+setStep(0);
+if (!reduce) setInterval(() => { if (!held) setStep((si + 1) % sts.length); }, 2600);
+
+const scr = document.getElementById('scr'), word = 'LISIBLE';
+scr.innerHTML = [...word].map(() => '<span>0</span>').join('') + '<span class="dot">.</span>';
+const chars = [...scr.querySelectorAll('span:not(.dot)')];
+let solved = 0;
+if (reduce) { chars.forEach((c, i) => { c.textContent = word[i]; c.classList.add('ok'); }); scr.classList.add('done'); }
+else {
+  setInterval(() => chars.forEach((c, i) => { if (i >= solved) c.textContent = Math.random() < .5 ? '0' : '1'; }), 70);
+  (async function loop(){
+    for (;;) {
+      await sleep(1300);
+      for (let i = 0; i < chars.length; i++) { solved = i + 1; chars[i].textContent = word[i]; chars[i].classList.add('ok'); await sleep(170); }
+      scr.classList.add('done');
+      await sleep(2600);
+      scr.classList.remove('done');
+      for (let i = chars.length - 1; i >= 0; i--) { solved = i; chars[i].classList.remove('ok'); await sleep(70); }
+    }
+  })();
+}
+</script>
+</body>
+</html>
